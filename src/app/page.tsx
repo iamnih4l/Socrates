@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Sparkles, Code2, Brain, Zap, MessageSquare, 
   Lightbulb, CheckCircle2, XCircle, Mic, Volume2, 
-  Play, ArrowRight, Terminal, Layers, Target 
+  Play, ArrowRight, Terminal, Layers, Target, Home 
 } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
@@ -15,7 +15,7 @@ import { Progress } from '@/components/ui/progress';
 
 import { AICoreOrb } from '@/components/AICoreOrb';
 import { useVoice } from '@/hooks/use-voice';
-import { saveWorkspaceState, loadWorkspaceState } from '@/lib/persistence';
+import { saveWorkspaceState, loadWorkspaceState, clearWorkspaceState } from '@/lib/persistence';
 
 import Editor from 'react-simple-code-editor';
 import Prism from 'prismjs';
@@ -225,6 +225,22 @@ export default function SocratesPage() {
     }
   };
 
+  const handleBackToHome = () => {
+    if (window.confirm("Are you sure you want to go back to home? This will clear your current project progress.")) {
+      clearWorkspaceState();
+      setProjectDescription("");
+      setSteps([]);
+      setActiveStepIndex(0);
+      setCode("// Start typing your code here...\n");
+      setIsCorrect(null);
+      setFeedback("");
+      setHint(null);
+      setHintLevel(1);
+      setExplanation(null);
+      setShowWorkspace(false);
+    }
+  };
+
   // --- Views ---
 
   if (!showWorkspace) {
@@ -310,13 +326,21 @@ export default function SocratesPage() {
       <FloatingParticles />
       <div className="relative z-10 max-w-7xl mx-auto px-4">
         <motion.div
-          className="text-center mb-16"
+          className="flex flex-col items-center mb-16"
           initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}
         >
-          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+          <Button
+            variant="ghost"
+            onClick={handleBackToHome}
+            className="mb-8 text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all"
+          >
+            <Home className="w-5 h-5 mr-2" />
+            Back to Home
+          </Button>
+          <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent text-center">
             Guided Coding Workspace
           </h2>
-          <p className="text-xl text-slate-400">Restoring Your Project: {projectDescription}</p>
+          <p className="text-xl text-slate-400 text-center">Restoring Your Project: {projectDescription}</p>
         </motion.div>
 
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }}>

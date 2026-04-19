@@ -20,6 +20,9 @@ export async function POST(req: Request) {
     return NextResponse.json(parsed.steps || parsed);
   } catch (error: any) {
     console.error('Error generating steps:', error);
-    return NextResponse.json({ error: 'Failed to generate steps' }, { status: 500 });
+    return NextResponse.json({ 
+      error: 'Mentor consultation failed', 
+      details: error.message || 'Unknown error'
+    }, { status: 500 });
   }
 }

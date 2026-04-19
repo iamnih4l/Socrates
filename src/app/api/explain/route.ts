@@ -15,6 +15,6 @@ export async function POST(req: Request) {
     return NextResponse.json(parsed);
   } catch (error: any) {
     console.error('Error explaining concept:', error);
-    return NextResponse.json({ error: 'Failed to explain concept' }, { status: 500 });
+    return NextResponse.json({ error: 'Explanation failed', details: error.message || 'Unknown error' }, { status: 500 });
   }
 }

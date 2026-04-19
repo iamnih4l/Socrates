@@ -18,6 +18,6 @@ export async function POST(req: Request) {
     return NextResponse.json(parsed);
   } catch (error: any) {
     console.error('Error generating hint:', error);
-    return NextResponse.json({ error: 'Failed to generate hint' }, { status: 500 });
+    return NextResponse.json({ error: 'Hint generation failed', details: error.message || 'Unknown error' }, { status: 500 });
   }
 }

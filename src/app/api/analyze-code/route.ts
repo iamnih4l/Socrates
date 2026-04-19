@@ -16,6 +16,6 @@ export async function POST(req: Request) {
     return NextResponse.json(parsed);
   } catch (error: any) {
     console.error('Error analyzing code:', error);
-    return NextResponse.json({ error: 'Failed to analyze code' }, { status: 500 });
+    return NextResponse.json({ error: 'Analysis failed', details: error.message || 'Unknown error' }, { status: 500 });
   }
 }
